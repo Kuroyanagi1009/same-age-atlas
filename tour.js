@@ -11,7 +11,7 @@ const TOUR_STEPS = [
   } },
   { key: "tour_4", targets: () => [$("share")] },
 ];
-let tourOpen = false, tourStep = 0;
+let tourOpen = false, tourStep = 0, tourSettle = 0;
 const tourEls = {};
 
 function maybeStartTour() {
@@ -76,6 +76,9 @@ function showStep(i, scroll = true) {
       <span>${tourStep ? btn("back", t("tour_back")) : ""}${btn("next", last ? t("tour_start") : `${t("tour_next")} →`, "tour-next")}</span></div>`;
   if (scroll) scrollToStep();
   placeTour();
+  // スクロールの終わりにもう一度合わせる（scroll イベントが来ない環境でも枠がずれないように）
+  clearTimeout(tourSettle);
+  tourSettle = setTimeout(placeTour, 700);
   tourEls.pop.querySelector(".tour-next")?.focus({ preventScroll: true });
 }
 function tourRefresh() { if (tourOpen) showStep(tourStep, false); }

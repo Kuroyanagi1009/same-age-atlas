@@ -32,7 +32,7 @@ const store = {};
 let href = "http://127.0.0.1:8795/";
 const sandbox = {
   console, Math, Date, JSON, Promise, Map, Set, Object, Array, String, Number, URL, URLSearchParams,
-  parseInt, parseFloat, isNaN, encodeURIComponent,
+  parseInt, parseFloat, isNaN, encodeURIComponent, setTimeout, clearTimeout,
   navigator: { language: "ja" },
   localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => (store[k] = String(v)), removeItem: (k) => delete store[k] },
   location: { get href() { return href; }, get search() { return new URL(href).search; } },
