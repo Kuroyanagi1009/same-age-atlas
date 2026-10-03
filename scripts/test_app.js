@@ -106,6 +106,27 @@ setTimeout(async () => {
   })()`);
   check("「この先に花開く人」に転機が混ざらない", ahead.length === 0, ahead.join(","));
 
+  // 年齢ごとの索引（listsAt）が総当たりと同じ結果になる：全年齢・全分野・日英
+  const idx = run(`(function () {
+    const bad = []; const keepF = state.field, keepL = LANG;
+    const ids = (arr) => arr.map((x) => (x.p || x).id + (x.e ? "@" + x.e.lo + x.e.text.en : "")).join(",");
+    for (const f of ["all", "science", "arts", "literature", "business", "politics", "sports", "other"]) for (const l of ["ja", "en"]) {
+      state.field = f; LANG = l;
+      const ppl = state.people.filter(visible);
+      for (let a = 0; a <= 100; a++) {
+        const L = listsAt(a);
+        const died = ppl.filter((p) => diedAt(p, a)).sort(byScore);
+        const now = firstEvents(ppl, (e) => e.lo <= a && a <= e.hi).sort((x, y) => byScore(x.p, y.p));
+        const later = firstEvents(ppl, (e) => e.kind === "bloom" && e.lo > a && e.lo <= a + AHEAD_YEARS).sort((x, y) => byScore(x.p, y.p));
+        if (ids(L.died) !== ids(died)) bad.push("died " + f + l + a);
+        if (ids(L.now) !== ids(now)) bad.push("now " + f + l + a);
+        if (ids(L.later) !== ids(later)) bad.push("later " + f + l + a);
+      }
+    }
+    state.field = keepF; LANG = keepL; return bad;
+  })()`);
+  check("年齢ごとの索引が総当たりと一致（全年齢・全分野・日英）", idx.length === 0, idx.slice(0, 5).join(", "));
+
   // データの整合
   const data = run(`(function () {
     const bad = [];
@@ -120,6 +141,18 @@ setTimeout(async () => {
     return bad;
   })()`);
   check("没年齢・出来事の年齢に矛盾がない、説明がある", data.length === 0, data.slice(0, 5).join(", "));
+
+  // 辞退した賞を「受賞」と出さない（exclude_events.txt）
+  const declined = run(`(function () {
+    const bad = [];
+    const rules = [["Grigori Perelman", /Fields/], ["Jean-Paul Sartre", /Nobel/], ["George C. Scott", /Academy Award/]];
+    for (const [who, re] of rules) {
+      const p = state.people.find((x) => x.name.en === who);
+      if (p && p.events.some((e) => re.test(e.text.en))) bad.push(who);
+    }
+    return bad;
+  })()`);
+  check("辞退した賞が受賞として出ない（ペレルマン・サルトル・G.C.スコット）", declined.length === 0, declined.join(","));
 
   // 年までしか分からない人は幅で出る
   const vermeer = run(`(function () { const p = state.people.find((x) => x.name.en === "Johannes Vermeer"); return p ? deathLabel(p) : null; })()`);

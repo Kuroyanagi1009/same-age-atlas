@@ -33,6 +33,9 @@ python -m http.server 8795 --bind 127.0.0.1
 | `scripts/check_featured.py` | `featured.json` の検査（生没年を Wikidata と照合、文中の「N歳」と計算年齢の一致） |
 | `scripts/format_featured.py` | `featured.json` の整形。`data/_new.json` があれば取り込む |
 | `scripts/test_app.js` | 画面の処理の自動テスト（`node scripts/test_app.js`） |
+| `scripts/apply_exclude_events.py` | `exclude_events.txt` をネットなしで `stars.json` に当てる（`--refilter` が Wikidata の混雑で止まるとき） |
+| `scripts/make_og.py` | SNS 共有用の画像 `og.png` を作る |
+| `favicon.svg` / `og.png` | ファビコンと共有用の画像 |
 | `同い年の星図を開く.cmd` | ダブルクリックで起動してブラウザで開く |
 | `ROADMAP.md` | 改善案と優先順位 |
 

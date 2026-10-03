@@ -6,8 +6,8 @@ const TOUR_STEPS = [
   { key: "tour_2", targets: () => [$("sky")] },
   // 欄は縦に長く画面に収まらないので、見出しと1人目だけ照らす（スマホは1列に並ぶので先頭の欄だけ）
   { key: "tour_3", targets: () => {
-    const col = window.innerWidth <= 760 ? ".col.died" : ".col";
-    return [...document.querySelectorAll(`${col} h2`), ...document.querySelectorAll(`${col} li:first-child`)];
+    const col = window.innerWidth <= 900 ? ".col.died" : ".col";
+    return [...document.querySelectorAll(`${col} h3`), ...document.querySelectorAll(`${col} li:first-child`)];
   } },
   { key: "tour_4", targets: () => [$("share")] },
 ];

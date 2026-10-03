@@ -8,3 +8,7 @@ Mark Zuckerberg | Meta Platforms   # Facebook の法人（2004年）。Facebook 
 Larry Page | Alphabet              # 2015年の持株会社化。Google の創業と重複
 Sergey Brin | Alphabet
 Steven Spielberg | DreamWorks Animation  # DreamWorks と重複
+# 辞退した賞（Wikidata の辞退の注記を取りに行く処理が 504 で止まるため、確かめたものを手で書く）
+Grigori Perelman | Fields medal                         # 2006年 辞退
+Jean-Paul Sartre | Nobel Prize in Literature            # 1964年 辞退
+George C. Scott | Academy Award for Best Actor          # 1971年『パットン』辞退
